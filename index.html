@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brechó - Compre e Venda Roupas Usadas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>👗 Brechó</h1>
+            </div>
+            <div class="navbar-menu">
+                <button id="navHome" class="nav-link active">Catálogo</button>
+                <button id="navSeller" class="nav-link">Vender</button>
+                <button id="navCart" class="nav-link">
+                    Carrinho <span id="cartCount" class="cart-badge">0</span>
+                </button>
+                <button id="navProfile" class="nav-link">Perfil</button>
+                <button id="navLogout" class="nav-link logout-btn">Sair</button>
+            </div>
+        </div>
+    </navbar>
+
+    <!-- Auth Pages -->
+    <div id="authContainer" class="auth-container">
+        <!-- Login Page -->
+        <div id="loginPage" class="auth-page active">
+            <div class="auth-card">
+                <h2>Bem-vindo ao Brechó</h2>
+                <p>Compre e venda roupas usadas de forma sustentável</p>
+                <form id="loginForm">
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Senha" required>
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+                <p class="auth-toggle">Não tem conta? <button type="button" id="goToSignup" class="link-btn">Cadastre-se</button></p>
+            </div>
+        </div>
+
+        <!-- Signup Page -->
+        <div id="signupPage" class="auth-page">
+            <div class="auth-card">
+                <h2>Criar Conta</h2>
+                <form id="signupForm">
+                    <input type="text" placeholder="Nome completo" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Senha" required>
+                    <select required>
+                        <option value="">Selecione seu tipo de conta</option>
+                        <option value="buyer">Comprador</option>
+                        <option value="seller">Vendedor</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Cadastrar</button>
+                </form>
+                <p class="auth-toggle">Já tem conta? <button type="button" id="goToLogin" class="link-btn">Faça login</button></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="appContainer" class="app-container hidden">
+        <!-- Home Page - Catálogo -->
+        <div id="homePage" class="page active">
+            <div class="page-header">
+                <h2>Catálogo de Roupas</h2>
+                <div class="filters">
+                    <input type="text" id="searchInput" placeholder="Buscar roupas...">
+                    <select id="categoryFilter">
+                        <option value="">Todas as categorias</option>
+                        <option value="camisetas">Camisetas</option>
+                        <option value="calças">Calças</option>
+                        <option value="vestidos">Vestidos</option>
+                        <option value="jaquetas">Jaquetas</option>
+                        <option value="sapatos">Sapatos</option>
+                    </select>
+                    <select id="priceFilter">
+                        <option value="">Todos os preços</option>
+                        <option value="0-50">Até R$ 50</option>
+                        <option value="50-100">R$ 50 - R$ 100</option>
+                        <option value="100-200">R$ 100 - R$ 200</option>
+                        <option value="200">Acima de R$ 200</option>
+                    </select>
+                </div>
+            </div>
+            <div id="productGrid" class="product-grid">
+                <!-- Produtos serão inseridos aqui -->
+            </div>
+        </div>
+
+        <!-- Seller Page - Cadastro de Roupas -->
+        <div id="sellerPage" class="page">
+            <div class="page-header">
+                <h2>Painel do Vendedor</h2>
+            </div>
+            <div class="seller-container">
+                <div class="seller-form-section">
+                    <h3>Cadastrar Nova Roupa</h3>
+                    <form id="productForm">
+                        <input type="text" placeholder="Nome da roupa" required>
+                        <textarea placeholder="Descrição" required></textarea>
+                        <select required>
+                            <option value="">Selecione a categoria</option>
+                            <option value="camisetas">Camisetas</option>
+                            <option value="calças">Calças</option>
+                            <option value="vestidos">Vestidos</option>
+                            <option value="jaquetas">Jaquetas</option>
+                            <option value="sapatos">Sapatos</option>
+                        </select>
+                        <input type="number" placeholder="Preço (R$)" step="0.01" required>
+                        <select required>
+                            <option value="">Selecione o tamanho</option>
+                            <option value="PP">PP</option>
+                            <option value="P">P</option>
+                            <option value="M">M</option>
+                            <option value="G">G</option>
+                            <option value="GG">GG</option>
+                        </select>
+                        <input type="text" placeholder="Cor" required>
+                        <input type="text" placeholder="URL da imagem" required>
+                        <button type="submit" class="btn btn-primary">Cadastrar Roupa</button>
+                    </form>
+                </div>
+
+                <div class="seller-products-section">
+                    <h3>Minhas Roupas</h3>
+                    <div id="sellerProductsList" class="seller-products-list">
+                        <!-- Produtos do vendedor serão listados aqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Detail Page -->
+        <div id="productDetailPage" class="page">
+            <div id="productDetail" class="product-detail">
+                <!-- Detalhes do produto serão inseridos aqui -->
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cartPage" class="page">
+            <div class="page-header">
+                <h2>Carrinho de Compras</h2>
+            </div>
+            <div class="cart-container">
+                <div id="cartItems" class="cart-items">
+                    <!-- Itens do carrinho serão inseridos aqui -->
+                </div>
+                <div class="cart-summary">
+                    <h3>Resumo do Pedido</h3>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Frete:</span>
+                        <span id="shipping">R$ 0,00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">R$ 0,00</span>
+                    </div>
+                    <button class="btn btn-primary btn-full" id="checkoutBtn">Finalizar Compra</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page">
+            <div class="page-header">
+                <h2>Meu Perfil</h2>
+            </div>
+            <div class="profile-container">
+                <div id="profileInfo" class="profile-info">
+                    <!-- Informações do perfil serão inseridas aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
